@@ -16,8 +16,7 @@ export default function Curtain({ hasScrolled }) {
 
           {/* الصورة نفسها */}
           <img
-            src={profileImg}
-            alt="Nour AboDeif"
+            src="/NA.jpg" alt="Nour AboDeif" 
             className="relative z-10 w-28 h-28 md:w-32 md:h-32 rounded-full object-cover border border-[#083344]/50 shadow-2xl grayscale hover:grayscale-0 transition-all duration-500"
           />
         </div>
