@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import profileImg from './assets/nour2.jpg';
+<img src="/NA.jpg" alt="Nour AboDeif" className="..." />;
 
 const Portfolio = () => {
   const [hasScrolled, setHasScrolled] = useState(false);
