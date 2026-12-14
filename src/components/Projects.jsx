@@ -1,6 +1,8 @@
 import React from 'react';
 import { ExternalLink, Folder, ArrowRight } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
+import adminDashboardImg from '../assets/Admin-Dashboard.png';
+import taskManagementImg from '../assets/Task-Management.png';
 
 export default function Projects() {
   const projects = [
@@ -9,7 +11,7 @@ export default function Projects() {
       title: 'Admin Dashboard',
       description:
         'A responsive admin dashboard for a music streaming app with a sleek and modern UI, built using pure HTML, CSS and JavaScript.',
-      image: '/src/assets/Admin-Dashboard.png',
+      image: adminDashboardImg,
       tags: ['HTML', 'CSS', 'JavaScript'],
       liveUrl: 'https://admin-dashboard-delta-lac-34.vercel.app/',
       githubUrl: 'https://github.com/N-AboDeif/Musicana_Admin_Dashboard.git',
@@ -19,7 +21,7 @@ export default function Projects() {
       title: 'Task Management App',
       description:
         'A task management app with a sleek and modern UI, built using React and Tailwind CSS.',
-      image: '/src/assets/Task-Management.png',
+      image: taskManagementImg,
       tags: ['React', 'Tailwind', 'JavaScript'],
       liveUrl: 'https://taskme-tau.vercel.app/',
       githubUrl:
