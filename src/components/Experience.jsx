@@ -6,20 +6,20 @@ export default function Experience() {
     {
       id: 1,
       type: 'work',
-      title: 'Front-End Developer',
-      company: 'Tech Solutions Inc.',
+      title: 'Full-Stack Developer',
+      company: 'National Telecommunications Institute (NTI)',
       date: '2026 - Present',
       description:
-        'Developing and maintaining responsive web applications using React and Tailwind CSS. Collaborating with cross-functional teams.',
+        'Working as a full-stack developer at NTI, contributing to various projects and collaborating with cross-functional teams.',
     },
     {
       id: 2,
       type: 'work',
-      title: 'Freelance Web Designer',
+      title: 'Freelance Web Developer',
       company: 'Self-Employed',
       date: '2025 - 2026',
       description:
-        'Designed and built custom websites for clients. Focused on UI/UX principles, modern layouts, and performance.',
+        'Developed and maintained custom websites for clients. Focused on UI/UX principles, modern layouts, and performance.',
     },
     {
       id: 3,

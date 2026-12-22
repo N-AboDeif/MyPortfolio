@@ -3,6 +3,7 @@ import { ExternalLink, Folder, ArrowRight } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
 import adminDashboardImg from '../assets/Admin-Dashboard.png';
 import taskManagementImg from '../assets/Task-Management.png';
+import hrSalaryManagementImg from '../assets/HR-Salary-Management.png';
 
 export default function Projects() {
   const projects = [
@@ -29,14 +30,13 @@ export default function Projects() {
     },
     {
       id: 3,
-      title: 'Portfolio Website V1',
+      title: 'HR & Salary Management System',
       description:
-        'An interactive portfolio featuring smooth animations, glassmorphism UI, custom dynamic themes, and high performance.',
-      image:
-        'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=1000&auto=format&fit=crop',
-      tags: ['React', 'Tailwind', 'Framer'],
-      liveUrl: 'https://example.com',
-      githubUrl: 'https://github.com',
+        'A comprehensive HR and salary management system with a user-friendly interface and robust functionality.',
+      image: hrSalaryManagementImg,
+      tags: ['PHP', 'Laravel', 'MySQL'],
+      liveUrl: null,
+      githubUrl: 'https://github.com/N-AboDeif/HR-Salary-Portal.git',
     },
   ];
 
@@ -94,32 +94,48 @@ export default function Projects() {
                 </div>
 
                 <div className="flex items-center gap-3 pt-2">
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-white bg-cyan-400/20 hover:bg-cyan-400 text-cyan-300 hover:text-black px-4 py-2 rounded-lg border border-cyan-400/30 transition-all duration-300"
-                  >
-                    <span>Live Demo</span>
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
+                  {project.liveUrl ? (
+                    <>
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-semibold bg-cyan-400/20 hover:bg-cyan-400 text-cyan-300 hover:text-black px-4 py-2 rounded-lg border border-cyan-400/30 transition-all duration-300"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
 
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/btn flex items-center p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-transparent hover:border-white/10 transition-all duration-300"
-                    aria-label="GitHub Repository"
-                  >
-                    <FaGithub className="w-5 h-5 text-white/70 group-hover/btn:text-white shrink-0 transition-colors" />
+                      <a
+                        href={project.githubUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/btn flex items-center p-2 rounded-lg bg-white/5 hover:bg-white/10 border border-transparent hover:border-white/10 transition-all duration-300"
+                        aria-label="GitHub Repository"
+                      >
+                        <FaGithub className="w-5 h-5 text-white/70 group-hover/btn:text-white shrink-0 transition-colors" />
 
-                    <div className="flex items-center overflow-hidden max-w-0 group-hover/btn:max-w-[130px] transition-all duration-500 ease-out">
-                      <span className="text-sm font-medium text-white whitespace-nowrap pl-2 pr-1">
-                        GitHub Repo
-                      </span>
-                      <ArrowRight className="w-4 h-4 text-white opacity-0 -translate-x-2 group-hover/btn:opacity-100 group-hover/btn:translate-x-0 transition-all duration-500 delay-100" />
-                    </div>
-                  </a>
+                        <div className="flex items-center overflow-hidden max-w-0 group-hover/btn:max-w-[130px] transition-all duration-500 ease-out">
+                          <span className="text-sm font-medium text-white whitespace-nowrap pl-2 pr-1">
+                            GitHub Repo
+                          </span>
+                          <ArrowRight className="w-4 h-4 text-white opacity-0 -translate-x-2 group-hover/btn:opacity-100 group-hover/btn:translate-x-0 transition-all duration-500 delay-100" />
+                        </div>
+                      </a>
+                    </>
+                  ) : (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group/btn inline-flex items-center gap-2 text-sm font-semibold bg-cyan-400/20 hover:bg-cyan-400 text-cyan-300 hover:text-black px-4 py-2 rounded-lg border border-cyan-400/30 transition-all duration-300"
+                      aria-label="GitHub Repository"
+                    >
+                      <FaGithub className="w-5 h-5 shrink-0" />
+                      <span>GitHub Repo</span>
+                      <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover/btn:translate-x-1" />
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

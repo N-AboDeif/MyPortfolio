@@ -68,7 +68,7 @@ const Portfolio = () => {
               Nour Abo Deif
             </h1>
             <p className="text-xl md:text-2xl mt-4 font-light text-zinc-500">
-              Front-End Developer
+              Full-Stack Developer
             </p>
           </div>
         </div>

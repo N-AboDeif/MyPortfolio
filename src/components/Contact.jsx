@@ -87,7 +87,7 @@ export default function Contact() {
                   href="tel:+1234567890"
                   className="text-white font-medium hover:text-cyan-400 transition-colors"
                 >
-                  +123 456 7890
+                  +201508200597
                 </a>
               </div>
             </div>

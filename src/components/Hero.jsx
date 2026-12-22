@@ -42,7 +42,7 @@ export default function Hero({ hasScrolled }) {
           style={{ animationDelay: '0.4s' }}
         >
           <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight">
-            <span className="block text-white mb-2">Frontend Developer</span>
+            <span className="block text-white mb-2">Full-Stack Developer</span>
             <span>
               {startAnimation ? (
                 <StrokeText
@@ -54,7 +54,7 @@ export default function Hero({ hasScrolled }) {
                   fillDelay={0.2}
                   stagger={0.05}
                   ease="sine.inOut"
-                  trigger="mount" 
+                  trigger="mount"
                   fillMode="wipe"
                   fontSize={66}
                   fontWeight={800}
@@ -77,8 +77,8 @@ export default function Hero({ hasScrolled }) {
           </h1>
 
           <p className="text-lg sm:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed">
-            Crafting beautiful, high-performance web experiences with modern
-            design principles and clean code.
+            Building a lasting, impactful digital footprint with modern web
+            experiences and clean code.
           </p>
         </div>
 

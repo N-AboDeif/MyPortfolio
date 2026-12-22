@@ -1,27 +1,27 @@
 import React from 'react';
-import { Code2, Palette, Layout, Terminal } from 'lucide-react';
+import { Code2, Palette, Server, Terminal } from 'lucide-react';
 
 export default function About() {
   const skills = [
     {
       name: 'Frontend Development',
       icon: <Code2 className="w-6 h-6 text-cyan-400" />,
-      desc: 'React, Vite, Next.js, TypeScript',
+      desc: 'React, Vite, Next.js, JavaScript',
     },
     {
       name: 'UI/UX Design',
       icon: <Palette className="w-6 h-6 text-cyan-400" />,
-      desc: 'Figma, Prototyping, Wireframing',
+      desc: 'Figma, Framer, Prototyping, Responsive UI',
     },
     {
-      name: 'Responsive Layouts',
-      icon: <Layout className="w-6 h-6 text-cyan-400" />,
-      desc: 'Tailwind CSS, Framer Motion',
+      name: 'Backend Development',
+      icon: <Server className="w-6 h-6 text-cyan-400" />,
+      desc: 'PHP, Laravel, Node.js, REST APIs',
     },
     {
       name: 'Clean Code',
       icon: <Terminal className="w-6 h-6 text-cyan-400" />,
-      desc: 'Clean Architecture, Best Practices',
+      desc: 'MySQL, MVC, Clean Code, Best Practices',
     },
   ];
 
@@ -41,16 +41,16 @@ export default function About() {
         <div className="space-y-6 text-white/70 text-lg leading-relaxed">
           <p>
             Hello! I'm{' '}
-            <span className="text-white font-semibold">Nour AboDeif</span>, a
-            passionate Front-End Developer and Digital Designer. I specialize in
-            building highly interactive, accessible, and user-friendly web
-            applications.
+            <span className="text-white font-semibold">Nour AboDeif</span>,a
+            passionate Full-Stack Developer and Digital Designer. I specialize
+            in building complete, scalable, and user-friendly web
+            applications—from sleek interfaces to reliable backend systems.
           </p>
           <p>
-            With a strong eye for design and a love for clean code, I bridge the
-            gap between aesthetics and functionality. My goal is to create
-            digital experiences that not only look beautiful but also perform
-            flawlessly under the hood.
+            With a strong eye for design and a commitment to clean code, I
+            bridge the gap between aesthetics and solid engineering. My goal is
+            to turn ideas into a lasting digital footprint that looks sharp and
+            performs flawlessly under the hood.
           </p>
           <div className="pt-4 flex flex-wrap gap-4">
             <div className="p-4 rounded-xl bg-white/5 border border-white/10 backdrop-blur-md hover:border-cyan-400/30 transition-colors">

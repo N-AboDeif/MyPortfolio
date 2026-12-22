@@ -8,6 +8,9 @@ import {
   SiHtml5,
   SiJavascript,
   SiPython,
+  SiPhp,
+  SiLaravel,
+  SiMysql,
 } from 'react-icons/si';
 // استدعاء أيقونة CSS3 من fa6
 import { FaCss3Alt } from 'react-icons/fa6';
@@ -60,6 +63,24 @@ export default function TechStack() {
       name: 'Python',
       icon: (
         <SiPython className="w-6 h-6 group-hover:text-[#3776AB] transition-colors duration-300" />
+      ),
+    },
+    {
+      name: 'PHP',
+      icon: (
+        <SiPhp className="w-6 h-6 group-hover:text-[#777BB4] transition-colors duration-300" />
+      ),
+    },
+    {
+      name: 'Laravel',
+      icon: (
+        <SiLaravel className="w-6 h-6 group-hover:text-[#FF2D20] transition-colors duration-300" />
+      ),
+    },
+    {
+      name: 'MySQL',
+      icon: (
+        <SiMysql className="w-6 h-6 group-hover:text-[#00758F] transition-colors duration-300" />
       ),
     },
   ];
