@@ -1,5 +1,14 @@
 import React, { useState } from 'react';
-import { Mail, Phone, MapPin, Send, ArrowUp } from 'lucide-react';
+import {
+  Mail,
+  Phone,
+  MapPin,
+  Send,
+  ArrowUp,
+  Loader2,
+  CheckCircle2,
+  AlertCircle,
+} from 'lucide-react';
 import { FaGithub, FaLinkedin, FaTwitter } from 'react-icons/fa';
 
 export default function Contact() {
@@ -8,14 +17,41 @@ export default function Contact() {
     email: '',
     message: '',
   });
+  const [status, setStatus] = useState('idle'); // 'idle' | 'sending' | 'success' | 'error'
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert('Thank you! Your message has been sent successfully.');
-    setFormData({ name: '', email: '', message: '' });
+    setStatus('sending');
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '409ea4f9-3adb-4875-907a-861dccb9a9ac',
+          subject: `New Portfolio Message from ${formData.name}`,
+          ...formData,
+        }),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        setStatus('success');
+        setFormData({ name: '', email: '', message: '' });
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   };
 
   const handleChange = (e) => {
+    if (status !== 'idle') setStatus('idle');
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -23,7 +59,7 @@ export default function Contact() {
     {
       id: 1,
       name: 'GitHub',
-      url: 'https://github.com',
+      url: 'https://github.com/N-AboDeif',
       icon: <FaGithub className="w-5 h-5 shrink-0" />,
       hoverClass: 'hover:bg-[#24292e] hover:border-[#404448]',
     },
@@ -84,7 +120,7 @@ export default function Contact() {
               <div>
                 <p className="text-xs text-white/50 font-medium">Call Me</p>
                 <a
-                  href="tel:+1234567890"
+                  href="tel:+201508200597"
                   className="text-white font-medium hover:text-cyan-400 transition-colors"
                 >
                   +201508200597
@@ -191,11 +227,39 @@ export default function Contact() {
 
             <button
               type="submit"
-              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-400 text-black font-semibold hover:bg-cyan-300 hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all duration-300"
+              disabled={status === 'sending'}
+              className="w-full inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-cyan-400 text-black font-semibold hover:bg-cyan-300 hover:shadow-[0_0_20px_rgba(0,240,255,0.4)] transition-all duration-300 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
             >
-              <span>Send Message</span>
-              <Send className="w-4 h-4" />
+              {status === 'sending' ? (
+                <>
+                  <span>Sending...</span>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                </>
+              ) : (
+                <>
+                  <span>Send Message</span>
+                  <Send className="w-4 h-4" />
+                </>
+              )}
             </button>
+
+            {status === 'success' && (
+              <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-sm">
+                <CheckCircle2 className="w-5 h-5 shrink-0" />
+                <span>
+                  Message sent successfully! I&apos;ll get back to you soon.
+                </span>
+              </div>
+            )}
+
+            {status === 'error' && (
+              <div className="flex items-center gap-2.5 p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm">
+                <AlertCircle className="w-5 h-5 shrink-0" />
+                <span>
+                  Something went wrong. Please try again or email me directly.
+                </span>
+              </div>
+            )}
           </form>
         </div>
       </div>
@@ -212,8 +276,7 @@ export default function Contact() {
         >
           <ArrowUp className="w-5 h-5 group-hover:-translate-y-1 transition-transform duration-300" />
         </button>
-      </div>  
+      </div>
     </section>
   );
-  
 }
